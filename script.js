@@ -85,23 +85,24 @@ function montarLinha() {
 
   // Os pontos por onde a linha passa, em ordem. Mude os números e veja o que acontece!
   // (h é a altura de uma linha do título; usar h deixa tudo proporcional ao tamanho da letra)
+  // NOVO TRAÇADO: a linha agora passa só pelos espaços livres (papel), sem cruzar as letras.
+  // "folga1" e "folga2" são os corredores vazios entre uma linha de texto e a seguinte.
+  const folga1 = ((D.base - h * 0.18) + (C.topo + h * 0.16)) / 2 + h * 0.04;     // entre DESIGN/QUE e CONTA
+  const folga2 = ((C.base - h * 0.18) + (H.topo + h * 0.16)) / 2;     // entre CONTA e HISTÓRIAS
   const pontos = [
-    [D.esq + D.larg * 0.06, Math.max(90, D.topo - h * 1.3)],   // começa lá em cima
-    [D.esq + D.larg * 0.18, D.topo - h * 0.15],
-    [D.esq + D.larg * 0.42, D.cy],                             // atravessa DESIGN (por cima)
-    [D.dir, D.cy + h * 0.12],
-    [Q.esq + Q.larg * 0.55, Q.cy - h * 0.05],                  // entra no QUE (por trás)
-    [Q.dir + h * 0.18, Q.topo + h * 0.15],
-    [Q.dir - Q.larg * 0.15, Q.topo - h * 0.22],                // faz um laço em volta
-    [Q.esq + Q.larg * 0.6, Q.cy + h * 0.15],
-    [C.esq + C.larg * 0.1, C.cy - h * 0.05],                   // desce para o CONTA (por cima)
-    [C.esq + C.larg * 0.6, C.cy + h * 0.1],
-    [C.dir - C.larg * 0.05, C.cy - h * 0.15],
-    [C.dir - C.larg * 0.1, C.base + h * 0.02],                 // dá a volta no fim do CONTA
-    [H.esq + H.larg * 0.4, C.base + h * 0.08],                 // volta varrendo para a esquerda
-    [H.esq - h * 0.15, H.cy],
-    [H.esq + H.larg * 0.35, H.cy + h * 0.15],                  // atravessa HISTÓRIAS (por trás)
-    [H.dir - H.larg * 0.12, H.cy - h * 0.05],
+    [D.esq + D.larg * 0.06, Math.max(90, D.topo - h * 1.1)],   // começa lá em cima
+    [D.esq + D.larg * 0.35, D.topo - h * 0.12],                // desce até o corredor acima de DESIGN
+    [Q.esq + Q.larg * 0.3, D.topo - h * 0.14],
+    [Q.dir - Q.larg * 0.05, D.topo - h * 0.06],
+    [Q.dir + h * 0.32, D.cy],                                  // contorna o QUE pelo lado direito
+    [Q.dir - Q.larg * 0.1, folga1],                            // volta pelo corredor entre as linhas
+    [C.esq + C.larg * 0.1, folga1],
+    [C.esq - h * 0.3, (folga1 + C.cy) / 2],                    // contorna o CONTA pela esquerda
+    [C.esq - h * 0.3, C.cy],
+    [C.esq - h * 0.1, folga2],
+    [C.esq + C.larg * 0.3, folga2],                            // segue pelo corredor sob o CONTA
+    [H.dir - H.larg * 0.05, folga2],
+    [H.dir + h * 0.3, H.cy],                                   // desce pela direita de HISTÓRIAS
     [P.cx, H.base - h * 0.2]                                   // termina no ponto final
   ].map(function (p) {
     // Math.min/Math.max "prendem" o ponto dentro da tela, para a linha não vazar pelos lados.
