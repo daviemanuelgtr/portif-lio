@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  PÁGINA DE PROJETO · ESTILO ROP (o primeiro projeto REAL do site!)
+  ============================================================
+  Esta página segue o mesmo modelo das outras páginas de projeto,
+  mas agora com as suas imagens de verdade, no lugar dos blocos coloridos.
+
+  As imagens estão em imagens/estilo-rop/. Eu converti os JPGs de 2800px
+  para WEBP com 2000px de largura: ficaram com uns 30 a 120 KB cada
+  (antes eram de 140 a 650 KB). Mesma qualidade na tela, site bem mais rápido.
+
+  ⚠️ [CONFIRMAR] O ano (2026) e "Meu papel" foram palpites meus.
+  ============================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estilo Rop · Davi Oliveira</title>
+  <meta name="description" content="Identidade visual do Estilo Rop Pet Shop: divertida, carismática e cheia de personalidade. Estudo de caso de Davi Oliveira.">
+  <meta property="og:title" content="Estilo Rop · Identidade visual">
+  <meta property="og:image" content="../imagens/estilo-rop/01-capa.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+  <!-- A cortina laranja da transição entre páginas (veja "Transição" no style.css). -->
+  <div class="cortina" aria-hidden="true"><span></span></div>
+
+  <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a href="../index.html" class="logo" aria-label="Davi Oliveira, voltar ao início">DAVI<br>OLIVEIRA</a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="../index.html#trabalhos">Projetos</a>
+      <a href="../index.html#sobre">Sobre</a>
+      <a href="../index.html#contato">Contato</a>
+      <a href="../pedir-servico.html">Novo projeto</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="caso">
+
+    <!-- ===================== ABERTURA DO PROJETO ===================== -->
+    <section class="caso-abertura">
+      <a href="../index.html#trabalhos" class="mono voltar">← Todos os projetos</a>
+      <p class="mono caso-etiqueta">Identidade visual · 2026</p>
+      <h1 class="gigante">Estilo Rop<span class="acento">.</span></h1>
+    </section>
+
+    <!--
+      A capa. width e height dizem ao navegador a proporção da imagem ANTES dela
+      carregar, assim a página não "pula" quando a imagem aparece.
+      A capa não tem loading="lazy" porque é a primeira coisa que aparece.
+    -->
+    <img class="caso-capa caso-capa-foto" src="../imagens/estilo-rop/01-capa.webp" width="2000" height="1125"
+         alt="Logotipo Estilo Rop em 3D, com letras arredondadas em laranja e creme sobre fundo roxo">
+
+    <!-- ===================== GALERIA ===================== -->
+    <!--
+      Como as suas imagens já são pranchas completas (16:9), elas aparecem
+      uma embaixo da outra, em largura total, do jeito que o Behance mostra.
+      loading="lazy": cada imagem só carrega quando está chegando na tela.
+    -->
+    <section class="galeria" aria-label="Imagens do projeto">
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/02-conceito.webp" width="2000" height="1125" loading="lazy"
+               alt="Slide de conceito: “Divertida, carismática e cheia de personalidade”, com textos sobre as formas arredondadas e as cores quentes">
+          <figcaption class="mono">Conceito</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/03-simbolos.webp" width="2000" height="1125" loading="lazy"
+               alt="À esquerda, a letra P desenhada como um cachorro, sobre roxo; à direita, a letra O com uma pata dentro, sobre laranja">
+          <figcaption class="mono">Símbolos</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/04-construcao.webp" width="2000" height="1125" loading="lazy"
+               alt="Logotipo Estilo Rop em linhas de construção, com curvas e pontos de ancoragem sobre grade, em fundo roxo-escuro">
+          <figcaption class="mono">Construção do logo</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/05-versoes-do-logo.webp" width="2000" height="1125" loading="lazy"
+               alt="Quatro versões do logotipo: vertical em roxo, horizontal em creme, horizontal em laranja e vertical no fundo noite">
+          <figcaption class="mono">Versões do logo</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/06-cores.webp" width="2000" height="1125" loading="lazy"
+               alt="Paleta com quatro cores: roxo #501895, laranja #E98D34, creme #FFF7E9 e noite #1E0A3C">
+          <figcaption class="mono">Cores</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/07-tipografia.webp" width="2000" height="1125" loading="lazy"
+               alt="A fonte Nunito em destaque, com “Aa” grande em roxo sobre laranja e exemplos de texto">
+          <figcaption class="mono">Tipografia</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/08-fachada.webp" width="2000" height="1125" loading="lazy"
+               alt="Fachada do pet shop pintada de roxo, com o logotipo em laranja e creme e a placa de banho e tosa">
+          <figcaption class="mono">Fachada</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/09-padrao.webp" width="2000" height="1125" loading="lazy"
+               alt="Padrão em xadrez com as letras da marca, patas e o cachorro, em roxo, laranja e creme">
+          <figcaption class="mono">Padrão gráfico</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/10-sacola-e-frascos.webp" width="2000" height="1125" loading="lazy"
+               alt="Sacola roxa com o logotipo e dois frascos de produto, um laranja e um roxo, com os símbolos">
+          <figcaption class="mono">Sacola e frascos</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/11-cartoes-e-canecas.webp" width="2000" height="1125" loading="lazy"
+               alt="Cartões de visita roxo e laranja e canecas roxas com o logotipo">
+          <figcaption class="mono">Cartões e canecas</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/12-plaquinhas.webp" width="2000" height="1125" loading="lazy"
+               alt="Duas plaquinhas de coleira, uma com o cachorro e outra com a pata">
+          <figcaption class="mono">Plaquinhas de identificação</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/13-uniforme.webp" width="2000" height="1125" loading="lazy"
+               alt="Camisa polo roxa com mangas laranja e boné roxo, ambos com o logotipo">
+          <figcaption class="mono">Uniforme</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/14-redes-sociais.webp" width="2000" height="1125" loading="lazy"
+               alt="Três posts: “Banho tomado, rabo abanando.”, “Hoje é dia de tosa.” e “Cheirinho de bem cuidado.”">
+          <figcaption class="mono">Redes sociais</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/15-placa.webp" width="2000" height="1125" loading="lazy"
+               alt="Placa redonda em 3D com a letra P de cachorro em laranja e creme">
+          <figcaption class="mono">Placa</figcaption>
+        </figure>
+
+        <figure class="peca peca-larga revelar">
+          <img class="peca-foto" src="../imagens/estilo-rop/16-encerramento.webp" width="2000" height="1125" loading="lazy"
+               alt="Logotipo em creme sobre laranja, ao lado do cachorro em roxo bem grande">
+          <figcaption class="mono">Encerramento</figcaption>
+        </figure>
+    </section>
+
+    <!-- ===================== SOBRE O PROJETO =====================
+      Primeiro as imagens, depois o texto: quem visita um portfólio quer VER o
+      trabalho antes de ler. Por isso o conceito e a ficha técnica ficam aqui
+      embaixo, depois da galeria, como no Behance.
+    -->
+    <div class="caso-sobre">
+      <h2 class="caso-sobre-titulo"><span class="mono">Sobre o projeto</span></h2>
+
+    <!-- ===================== CONCEITO ===================== -->
+    <!-- Os textos abaixo vieram da sua apresentação (o PDF). -->
+    <section class="secao historia">
+      <div class="historia-bloco revelar">
+        <h2 class="mono">O conceito</h2>
+        <p>Divertida, carismática e cheia de personalidade. As formas arredondadas e as cores quentes criam uma sensação acolhedora e transmitem cuidado, alegria e proximidade, tudo o que um pet shop precisa passar.</p>
+      </div>
+      <div class="historia-bloco revelar">
+        <h2 class="mono">Os detalhes</h2>
+        <p>Cada elemento foi pensado para representar o carinho, a confiança e o vínculo entre os pets e seus donos. A letra P é um cachorro. A letra O guarda uma pata.</p>
+      </div>
+    </section>
+
+    <!-- ===================== FICHA TÉCNICA ===================== -->
+    <section class="secao ficha">
+      <dl class="ficha-dados">
+        <div><dt class="mono">Cliente</dt><dd>Estilo Rop Pet Shop</dd></div>
+        <div><dt class="mono">Meu papel</dt><dd>Identidade visual completa</dd></div>
+        <div><dt class="mono">Ano</dt><dd>2026</dd></div>
+        <div><dt class="mono">Segmento</dt><dd>Pet shop: banho e tosa, ração, petiscos e acessórios</dd></div>
+      </dl>
+
+      <div class="ficha-servicos">
+        <h2 class="mono">Entregas</h2>
+        <ul>
+            <li>Conceito e personalidade da marca</li>
+            <li>Símbolos (o cachorro e a pata)</li>
+            <li>Construção do logotipo</li>
+            <li>Versões do logo</li>
+            <li>Paleta de cores</li>
+            <li>Tipografia</li>
+            <li>Padrão gráfico</li>
+            <li>Fachada</li>
+            <li>Sacola e frascos</li>
+            <li>Cartões e canecas</li>
+            <li>Plaquinhas de identificação</li>
+            <li>Uniforme</li>
+            <li>Redes sociais</li>
+            <li>Placa</li>
+        </ul>
+      </div>
+    </section>
+    </div>
+
+    <!-- ===================== PRÓXIMO PROJETO ===================== -->
+    <a href="axyon.html" class="proximo">
+      <span class="mono">Próximo projeto →</span>
+      <span class="gigante">Axyon</span>
+    </a>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-linha">
+      <span class="mono">© 2026 · Feito à mão com HTML, CSS e JS</span>
+      <a href="#conteudo" class="mono">Voltar ao topo ↑</a>
+    </div>
+    <p class="rodape-marca" aria-hidden="true">Davi Oliveira</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

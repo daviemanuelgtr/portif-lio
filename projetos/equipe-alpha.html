@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  PÁGINA DE SOCIAL MEDIA · EQUIPE ALPHA (Polícia Militar de Minas Gerais)
+  ============================================================
+  Dois formatos da mesma peça, lado a lado (classe "feed-dupla" no style.css):
+  o story (vertical, 1080 × 1920) e o post de feed (quadrado, 1080 × 1080).
+  Imagens em imagens/social/equipe-alpha/ (s- = story, q- = quadrado).
+  ============================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipe Alpha · Social media · Davi Oliveira</title>
+  <meta name="description" content="Posts de redes sociais com os números de 2025 da Equipe Alpha, da Polícia Militar de Minas Gerais, por Davi Oliveira.">
+  <meta property="og:title" content="Equipe Alpha · Social media">
+  <meta property="og:image" content="../imagens/social/equipe-alpha/q-numeros-2025.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+  <!-- A cortina laranja da transição entre páginas (veja "Transição" no style.css). -->
+  <div class="cortina" aria-hidden="true"><span></span></div>
+
+  <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a href="../index.html" class="logo" aria-label="Davi Oliveira, voltar ao início">DAVI<br>OLIVEIRA</a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="../index.html#trabalhos">Projetos</a>
+      <a href="../index.html#sobre">Sobre</a>
+      <a href="../index.html#contato">Contato</a>
+      <a href="../pedir-servico.html">Novo projeto</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="caso">
+
+    <!-- ===================== ABERTURA ===================== -->
+    <section class="caso-abertura">
+      <a href="../index.html#trabalhos" class="mono voltar">← Todos os projetos</a>
+      <p class="mono caso-etiqueta">Social media · 2025</p>
+      <h1 class="gigante">Equipe Alpha<span class="acento">.</span></h1>
+    </section>
+
+    <!-- ===================== POSTS (story + feed, com a mesma altura) ===================== -->
+    <section class="feed feed-dupla" aria-label="Posts">
+      <figure class="post revelar">
+        <img src="../imagens/social/equipe-alpha/s-numeros-2025.webp" width="1080" height="1920" loading="lazy"
+             alt="Story: números em 2025 da Equipe Alpha, com policiais e viaturas do Tático-Móvel do 22º BPM diante de Belo Horizonte">
+      </figure>
+      <figure class="post revelar">
+        <img src="../imagens/social/equipe-alpha/q-numeros-2025.webp" width="1080" height="1080" loading="lazy"
+             alt="Post de feed: números em 2025 da Equipe Alpha, com a equipe e as viaturas e os resultados do ano">
+      </figure>
+    </section>
+
+    <!-- ===================== SOBRE O PROJETO ===================== -->
+    <div class="caso-sobre">
+      <h2 class="caso-sobre-titulo"><span class="mono">Sobre o projeto</span></h2>
+
+      <section class="secao historia">
+        <div class="historia-bloco revelar">
+          <h2 class="mono">A homenagem</h2>
+          <p>Peças para mostrar o balanço de 2025 da Equipe Alpha, do Tático-Móvel do 22º Batalhão da Polícia Militar de Minas Gerais, em Belo Horizonte. Meus parabéns aos policiais que, todos os dias, estão nas ruas protegendo a gente.</p>
+        </div>
+        <div class="historia-bloco revelar">
+          <h2 class="mono">A arte</h2>
+          <p>A equipe e as viaturas com a cidade ao fundo, em tons escuros e terrosos, e os números do ano em destaque para serem lidos de relance no feed e no story.</p>
+        </div>
+      </section>
+
+      <section class="secao ficha">
+        <dl class="ficha-dados">
+          <div><dt class="mono">Cliente</dt><dd>Equipe Alpha · PMMG</dd></div>
+          <div><dt class="mono">Área</dt><dd>Social media</dd></div>
+          <div><dt class="mono">Ano</dt><dd>2025</dd></div>
+          <div><dt class="mono">Formato</dt><dd>Story e post de feed</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <!-- ===================== PRÓXIMO PROJETO ===================== -->
+    <a href="karen-e-simon.html" class="proximo">
+      <span class="mono">Próximo projeto →</span>
+      <span class="gigante">Karen e Simon</span>
+    </a>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-linha">
+      <span class="mono">© 2026 · Feito à mão com HTML, CSS e JS</span>
+      <a href="#conteudo" class="mono">Voltar ao topo ↑</a>
+    </div>
+    <p class="rodape-marca" aria-hidden="true">Davi Oliveira</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

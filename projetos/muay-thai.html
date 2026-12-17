@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  PÁGINA DE PROJETO · SPORT DESIGN MUAY THAI (manipulação de imagem)
+  ============================================================
+  Igual ao Behance: título e a peça grande, sozinha, no centro.
+  Como é uma peça única (e quadrada), ela não ocupa a tela toda:
+  a classe "peca-unica" limita a largura para a imagem não ficar gigante.
+  A imagem está em imagens/muay-thai/01-poster.webp (1080 × 1080, 200 KB).
+  O ano 2025 veio da data de publicação no Behance.
+  ============================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sport Design Muay Thai · Davi Oliveira</title>
+  <meta name="description" content="Sport design de Muay Thai: manipulação de imagem de Davi Oliveira.">
+  <meta property="og:title" content="Sport Design · Muay Thai">
+  <meta property="og:image" content="../imagens/muay-thai/01-poster.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+  <!-- A cortina laranja da transição entre páginas (veja "Transição" no style.css). -->
+  <div class="cortina" aria-hidden="true"><span></span></div>
+
+  <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a href="../index.html" class="logo" aria-label="Davi Oliveira, voltar ao início">DAVI<br>OLIVEIRA</a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="../index.html#trabalhos">Projetos</a>
+      <a href="../index.html#sobre">Sobre</a>
+      <a href="../index.html#contato">Contato</a>
+      <a href="../pedir-servico.html">Novo projeto</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="caso">
+
+    <!-- ===================== ABERTURA DO PROJETO ===================== -->
+    <section class="caso-abertura">
+      <a href="../index.html#trabalhos" class="mono voltar">← Todos os projetos</a>
+      <p class="mono caso-etiqueta">Manipulação de imagem · 2025</p>
+      <h1 class="gigante">Muay Thai<span class="acento">.</span></h1>
+    </section>
+
+    <!-- A peça, sozinha e centralizada, como no Behance. -->
+    <figure class="peca-unica">
+      <img class="peca-foto" src="../imagens/muay-thai/01-poster.webp" width="1080" height="1080"
+           alt="Lutador de Muay Thai de perfil, com colares de flores e faixa na cabeça, sobre fundo vermelho e preto com o nome LUCAS em letras gigantes">
+    </figure>
+
+    <!-- ===================== SOBRE O PROJETO ===================== -->
+    <div class="caso-sobre">
+      <h2 class="caso-sobre-titulo"><span class="mono">Sobre o projeto</span></h2>
+      <section class="secao ficha">
+        <dl class="ficha-dados">
+          <div><dt class="mono">Projeto</dt><dd>Sport Design · Muay Thai</dd></div>
+          <div><dt class="mono">Área</dt><dd>Manipulação de imagem</dd></div>
+          <div><dt class="mono">Ano</dt><dd>2025</dd></div>
+          <div><dt class="mono">Formato</dt><dd>1080 × 1080</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <!-- ===================== PRÓXIMO PROJETO ===================== -->
+    <a href="venom.html" class="proximo">
+      <span class="mono">Próximo projeto →</span>
+      <span class="gigante">Venom</span>
+    </a>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-linha">
+      <span class="mono">© 2026 · Feito à mão com HTML, CSS e JS</span>
+      <a href="#conteudo" class="mono">Voltar ao topo ↑</a>
+    </div>
+    <p class="rodape-marca" aria-hidden="true">Davi Oliveira</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

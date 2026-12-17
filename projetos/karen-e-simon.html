@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  PÁGINA DE PROJETO · VENOM (manipulação de imagem)
+  ============================================================
+  Igual ao Behance: título e a peça grande, sozinha, no centro.
+  Como é uma peça única (e quadrada), ela não ocupa a tela toda:
+  a classe "peca-unica" limita a largura para a imagem não ficar gigante.
+  A imagem está em imagens/venom/01-peca.webp (1080 × 1080). Veio do PSD que você mandou (achatado).
+  ⚠️ [CONFIRMAR] o ano: deixei sem ano até você me dizer.
+  ============================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karen e Simon · Edição de vídeo · Davi Oliveira</title>
+  <meta name="description" content="Cerimônia de casamento de Karen e Simon: captação de imagem e áudio, montagem de câmeras e edição final, por Davi Oliveira.">
+  <meta property="og:title" content="Karen e Simon · Edição de vídeo">
+  <meta property="og:image" content="../imagens/video/karen-e-simon/capa.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+  <!-- A cortina laranja da transição entre páginas (veja "Transição" no style.css). -->
+  <div class="cortina" aria-hidden="true"><span></span></div>
+
+  <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <a href="../index.html" class="logo" aria-label="Davi Oliveira, voltar ao início">DAVI<br>OLIVEIRA</a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="../index.html#trabalhos">Projetos</a>
+      <a href="../index.html#sobre">Sobre</a>
+      <a href="../index.html#contato">Contato</a>
+      <a href="../pedir-servico.html">Novo projeto</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="caso">
+
+    <!-- ===================== ABERTURA DO PROJETO ===================== -->
+    <section class="caso-abertura">
+      <a href="../index.html#trabalhos" class="mono voltar">← Todos os projetos</a>
+      <p class="mono caso-etiqueta">Edição de vídeo · 2026</p>
+      <h1 class="gigante">Karen e Simon<span class="acento">.</span></h1>
+    </section>
+
+    <!--
+      O VÍDEO. <video> é o player do próprio navegador.
+        controls   → botões de play, volume e tela cheia
+        poster     → a imagem que aparece antes de dar play
+        preload="metadata" → só carrega o começo; o resto baixa quando a pessoa der play
+        playsinline → no iPhone toca na página, sem abrir em tela cheia sozinho
+    -->
+    <!-- Dois vídeos do mesmo trabalho, um embaixo do outro.
+         (karen-e-simon-2.mp4 é o corte "2" e karen-e-simon.mp4 é o corte "3" do casamento.) -->
+    <figure class="video-caso">
+      <video controls preload="metadata" playsinline poster="../imagens/video/karen-e-simon/capa-2.webp" aria-label="Cerimônia de casamento de Karen e Simon, primeiro vídeo">
+        <source src="../videos/karen-e-simon-2.mp4" type="video/mp4">
+        Seu navegador não toca este vídeo.
+      </video>
+    </figure>
+    <figure class="video-caso video-caso-seguinte">
+      <video controls preload="metadata" playsinline poster="../imagens/video/karen-e-simon/capa.webp" aria-label="Cerimônia de casamento de Karen e Simon, segundo vídeo">
+        <source src="../videos/karen-e-simon.mp4" type="video/mp4">
+        Seu navegador não toca este vídeo.
+      </video>
+    </figure>
+
+    <!-- ===================== SOBRE O PROJETO ===================== -->
+    <div class="caso-sobre">
+      <h2 class="caso-sobre-titulo"><span class="mono">Sobre o projeto</span></h2>
+
+      <section class="secao historia">
+        <div class="historia-bloco revelar">
+          <h2 class="mono">O trabalho</h2>
+          <p>Projeto audiovisual da cerimônia de casamento de Karen e Simon. Fiquei responsável por todas as etapas da produção: a captação das imagens e do áudio, a montagem e a operação das câmeras e a edição final.</p>
+        </div>
+      </section>
+
+      <section class="secao ficha">
+        <dl class="ficha-dados">
+          <div><dt class="mono">Projeto</dt><dd>Cerimônia de casamento Karen e Simon</dd></div>
+          <div><dt class="mono">Área</dt><dd>Edição de vídeo</dd></div>
+          <div><dt class="mono">Ano</dt><dd>2026</dd></div>
+          <div><dt class="mono">Meu papel</dt><dd>Captação de imagem e áudio, montagem de câmeras e edição final</dd></div>
+          <div><dt class="mono">Formato</dt><dd>Vídeos horizontais · trechos de cerca de 1 minuto</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <!-- ===================== PRÓXIMO PROJETO ===================== -->
+    <a href="tonsei.html" class="proximo">
+      <span class="mono">Próximo projeto →</span>
+      <span class="gigante">Tonsay</span>
+    </a>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-linha">
+      <span class="mono">© 2026 · Feito à mão com HTML, CSS e JS</span>
+      <a href="#conteudo" class="mono">Voltar ao topo ↑</a>
+    </div>
+    <p class="rodape-marca" aria-hidden="true">Davi Oliveira</p>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

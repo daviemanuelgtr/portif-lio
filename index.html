@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  PORTFÓLIO · VERSÃO 2 (inspirada nas suas referências)
+  ============================================================
+  O que mudou da versão 1 (que está guardada na pasta versao-1):
+    - Tipografia GIGANTE, de borda a borda (como Our Dreams e Daksh Gajjar)
+    - Fundo cor de papel e um único acento de cor (como Vandana Rajesh)
+    - Projetos em lista numerada, com capa grande e um resultado em destaque
+    - Uma faixa que corre com as suas especialidades
+    - Primeiros passos em JavaScript: animações ao rolar e botão "Copiar e-mail"
+
+  Os três arquivos do site:
+    index.html  → a ESTRUTURA (o que existe na página)
+    style.css   → o VISUAL (como cada coisa aparece)
+    script.js   → o COMPORTAMENTO (o que acontece quando você rola ou clica)
+
+  ⚠️ Tudo marcado com [EXEMPLO] é conteúdo provisório inventado.
+  ============================================================
+-->
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Davi Oliveira · Designer</title>
+  <!-- [EXEMPLO] Nome provisório. -->
+
+  <meta name="description" content="Portfólio de design de Davi Oliveira: identidade visual, interfaces e direção de arte.">
+  <!-- Descrição que aparece no Google, embaixo do título. Até uns 155 caracteres. -->
+
+  <!--
+    "Open Graph": é o que aparece quando alguém compartilha o link do seu site
+    no WhatsApp, LinkedIn ou Instagram (título, texto e imagem do "card").
+    A imagem (og:image) a gente cria depois, com 1200×630 px.
+  -->
+  <meta property="og:title" content="Davi Oliveira · Designer">
+  <meta property="og:description" content="Identidade visual, interfaces e direção de arte.">
+  <meta property="og:type" content="website">
+
+  <!-- Fontes: Archivo (títulos gigantes), Inter (textos) e IBM Plex Mono (etiquetas pequenas). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- A cortina laranja da transição entre páginas (veja "Transição" no style.css). -->
+  <div class="cortina" aria-hidden="true"><span></span></div>
+
+
+  <!--
+    ACESSIBILIDADE: este link fica escondido e só aparece quando alguém navega
+    pelo teclado (tecla Tab). Ele deixa pular o menu e ir direto ao conteúdo.
+    As três referências que você mandou têm isso. É um sinal de site bem-feito.
+  -->
+  <a href="#conteudo" class="pular">Pular para o conteúdo</a>
+
+  <!-- ===================== TOPO ===================== -->
+  <header class="topo">
+    <a href="#inicio" class="logo" aria-label="Davi Oliveira, voltar ao início">DAVI<br>OLIVEIRA</a>
+    <!--
+      aria-label é um "nome falado": é o que leitores de tela (usados por pessoas cegas)
+      leem em voz alta. <br> é uma quebra de linha.
+    -->
+
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#trabalhos">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+      <a href="pedir-servico.html">Novo projeto</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== ABERTURA ===================== -->
+    <!--
+      A "abertura-trilho" é uma caixa bem alta (mais de 2 telas).
+      A abertura fica GRUDADA dentro dela (position: sticky) enquanto você rola.
+      Esse espaço extra de rolagem é o "tempo" que a linha laranja tem para se desenhar,
+      como a duração de uma animação numa timeline.
+    -->
+    <div class="abertura-trilho">
+    <section id="inicio" class="abertura">
+
+      <!--
+        A LINHA (inspirada no site do Daksh Gajjar).
+        <svg> é desenho vetorial direto no código, como um vetor do Illustrator.
+        Usamos DUAS cópias da mesma linha:
+          - uma ATRÁS do título (as letras cobrem a linha)
+          - uma NA FRENTE, mas recortada para aparecer só sobre algumas palavras
+        Atrás em umas, na frente em outras: é isso que dá o efeito de entrelaçar.
+        O desenho do caminho (o "d" do <path>) é calculado pelo script.js,
+        medindo onde cada palavra está na tela. Assim funciona em qualquer tamanho.
+        aria-hidden="true": é decoração, leitores de tela ignoram.
+      -->
+      <svg class="fio fio-tras" aria-hidden="true">
+        <path class="fio-caminho"></path>
+        <circle class="fio-inicio" r="6"></circle>
+      </svg>
+
+      <h1 class="gigante">
+        <!--
+          Cada <span class="linha"> é uma linha do título.
+          Cada <span class="palavra-fio"> é uma palavra que a linha vai "visitar".
+          data-frente marca as palavras em que a linha passa POR CIMA das letras.
+        -->
+        <span class="linha"><span class="palavra-fio" data-frente>Design</span> <span class="palavra-fio">que</span></span>
+        <span class="linha linha-direita"><span class="palavra-fio" data-frente>conta</span></span>
+        <span class="linha"><span class="palavra-fio">histórias</span><span class="acento ponto-final">.</span></span>
+      </h1>
+      <!-- [EXEMPLO] Troque pela sua frase. Frases curtas funcionam melhor em tamanho gigante. -->
+
+      <svg class="fio fio-frente" aria-hidden="true">
+        <defs>
+          <clipPath id="recorte-frente"></clipPath>
+          <!-- clipPath = máscara de recorte. O script.js coloca aqui um retângulo por palavra "data-frente". -->
+        </defs>
+        <path class="fio-caminho" clip-path="url(#recorte-frente)"></path>
+      </svg>
+
+      <div class="abertura-rodape">
+        <p class="mono">Designer visual<br>Belo Horizonte, MG</p>
+        <!-- [EXEMPLO] Sua área e cidade. -->
+        <p class="abertura-texto">Identidade visual, interfaces e direção de arte para marcas e artistas.</p>
+        <a href="#manifesto" class="mono rolar">Role para seguir a linha ↓</a>
+      </div>
+    </section>
+    </div>
+
+    <!-- ===================== MANIFESTO ===================== -->
+    <section id="manifesto" class="manifesto">
+      <!--
+        <canvas> é uma "tela de pintura" em branco. O script.js pinta nela,
+        quadro a quadro, a tinta que se mexe com o mouse (como no site da Vandana).
+        data-estilo escolhe o jeito da tinta: "fumaca" (levada pelo vento)
+        ou "nanquim" (segue o mouse e se espalha). Troque e veja a diferença.
+      -->
+      <canvas class="tinta" data-estilo="fumaca" aria-hidden="true"></canvas>
+      <p class="mono dica-tinta" aria-hidden="true">Mexa o mouse para mexer a tinta. Clique para pingar mais.</p>
+
+      <p class="manifesto-texto" data-preencher>
+        Toda marca tem uma história. Eu dou a forma e o movimento.
+      </p>
+      <!--
+        [EXEMPLO] Seu texto de apresentação.
+        data-preencher é uma "etiqueta" que eu inventei. O script.js procura
+        por ela e faz as palavras irem "acendendo" conforme você rola a página
+        (o efeito que aparece no site da Vandana).
+      -->
+    </section>
+
+    <!-- ===================== PROJETOS (o id continua "trabalhos" para os links antigos não quebrarem) ===================== -->
+    <section id="trabalhos" class="secao">
+      <div class="secao-topo">
+        <h2 class="titulo-secao">Projetos</h2>
+      </div>
+
+      <!--
+        FILTROS. Cada botão tem um data-filtro; cada cartão tem um data-categoria.
+        O script.js (seção 8) esconde os cartões que não combinam com o botão clicado.
+        aria-pressed diz para leitores de tela qual botão está ligado.
+        Botão sem nenhum projeto daquela categoria some sozinho.
+      -->
+      <div class="filtros" role="group" aria-label="Filtrar projetos">
+        <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filtro" data-filtro="identidade" aria-pressed="false">Identidade visual</button>
+        <button type="button" class="filtro" data-filtro="manipulacao" aria-pressed="false">Manipulação de imagem</button>
+        <!-- Pronto para quando chegarem os posts. Enquanto não houver cartão com data-categoria="social", o script esconde este botão. -->
+        <button type="button" class="filtro" data-filtro="social" aria-pressed="false">Social media</button>
+        <!-- Aparece sozinho quando houver cartão com data-categoria="video". -->
+        <button type="button" class="filtro" data-filtro="video" aria-pressed="false">Edição de vídeo</button>
+        <!-- Aparece sozinho quando houver cartão com data-categoria="motion". -->
+        <button type="button" class="filtro" data-filtro="motion" aria-pressed="false">Motion design</button>
+      </div>
+
+      <!--
+        GRADE DE PROJETOS em mosaico (inspirada na Greco).
+        Os tamanhos NÃO ficam aqui: o script.js monta o mosaico sozinho, em blocos
+        de 4 (1 grande, 1 largo e 2 pequenos), trocando o lado do grande a cada bloco.
+        A ordem dos cartões aqui é a ordem em que aparecem.
+
+        O cartão inteiro é um link (<a>). Embaixo da imagem aparece o nome;
+        ao passar o mouse, o nome sobe e dá lugar à frase do projeto.
+
+        Para adicionar outro: copie um <a class="cartao"> inteiro, cole onde quiser
+        que ele apareça, troque os textos e o data-categoria
+        ("identidade", "manipulacao" ou "social").
+        (Sem números nos cartões: assim o portfólio não dá ideia de quantidade.)
+        O "alt" descreve a imagem para quem não pode vê-la. Sempre escreva um.
+      -->
+      <div class="grade-projetos">
+        <a href="projetos/estilo-rop.html" data-categoria="identidade" class="cartao revelar">
+          <div class="cartao-capa">
+            <img src="imagens/estilo-rop/01-capa.webp" width="2000" height="1125" loading="lazy"
+                 alt="Logotipo Estilo Rop em 3D, com letras arredondadas em laranja e creme sobre fundo roxo">
+          </div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Estilo Rop</span>
+              <span class="cartao-frase">Identidade visual de um pet shop: divertida, carismática e cheia de personalidade.</span>
+            </h3>
+            <span class="mono">Identidade visual</span>
+          </div>
+        </a>
+
+        <a href="projetos/axyon.html" data-categoria="identidade" class="cartao revelar">
+          <div class="cartao-capa">
+            <img src="imagens/axyon/capa-card.webp" width="2000" height="1125" loading="lazy"
+                 alt="Símbolo da Axyon em 3D, um anel com pontos ligados como neurônios, acima do logotipo AXYON">
+          </div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Axyon Mídias</span>
+              <span class="cartao-frase">Identidade visual de uma agência de marketing: o eixo que conecta estratégia, movimento e resultado.</span>
+            </h3>
+            <span class="mono">Identidade visual</span>
+          </div>
+        </a>
+
+        <a href="projetos/monster.html" data-categoria="identidade" class="cartao revelar">
+          <div class="cartao-capa">
+            <img src="imagens/monster/01-capa.webp" width="2000" height="1125" loading="lazy"
+                 alt="Logo da Monster Hamburgueria em 3D: um pão com chifres e olhos amarelos, com o S vermelho em forma de língua">
+          </div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Monster Hamburgueria</span>
+              <span class="cartao-frase">Identidade visual de uma hamburgueria com fome de monstro. Chegou o chefão: peça agora.</span>
+            </h3>
+            <span class="mono">Identidade visual</span>
+          </div>
+        </a>
+
+        <a href="projetos/doctor-minuto.html" data-categoria="identidade" class="cartao revelar">
+          <div class="cartao-capa">
+            <img src="imagens/doctor-minuto/01-capa.webp" width="2000" height="1125" loading="lazy"
+                 alt="Logo da Doctor Minuto: cruz verde com ponteiros de relógio dentro de arcos em degradê, sobre azul-noite">
+          </div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Doctor Minuto</span>
+              <span class="cartao-frase">Identidade visual de telemedicina: atendimento que chega em minutos.</span>
+            </h3>
+            <span class="mono">Identidade visual</span>
+          </div>
+        </a>
+
+        <a href="projetos/muay-thai.html" data-categoria="manipulacao" class="cartao revelar">
+          <div class="cartao-capa">
+            <img src="imagens/muay-thai/01-poster.webp" width="1080" height="1080" loading="lazy"
+                 alt="Lutador de Muay Thai de perfil, com colares de flores, sobre fundo vermelho e preto com o nome LUCAS">
+          </div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Muay Thai</span>
+              <span class="cartao-frase">Sport design: a força da luta em uma peça só.</span>
+            </h3>
+            <span class="mono">Manipulação de imagem</span>
+          </div>
+        </a>
+
+        <a href="projetos/venom.html" data-categoria="manipulacao" class="cartao revelar">
+          <div class="cartao-capa">
+            <img src="imagens/venom/01-peca.webp" width="1080" height="1080" loading="lazy"
+                 alt="Duas cabeças do Venom saindo de uma lata de energético numa rua entre prédios, com um M verde neon atrás">
+          </div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Venom</span>
+              <span class="cartao-frase">Um simbionte solto na cidade, saindo direto da lata.</span>
+            </h3>
+            <span class="mono">Manipulação de imagem</span>
+          </div>
+        </a>
+
+        <a href="projetos/victor-yuri.html" data-categoria="manipulacao" class="cartao revelar">
+          <div class="cartao-capa">
+            <img src="imagens/victor-yuri/01-peca.webp" width="1080" height="1080" loading="lazy"
+                 alt="Jogador de futebol Victor Yuri em quatro poses sobre um escudo preto, em fundo branco texturizado">
+          </div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Victor Yuri</span>
+              <span class="cartao-frase">Um jogador, quatro momentos, um escudo só.</span>
+            </h3>
+            <span class="mono">Manipulação de imagem</span>
+          </div>
+        </a>
+
+        <a href="projetos/doctor-minuto-social.html" data-categoria="social" class="cartao revelar">
+          <div class="cartao-capa">
+            <img src="imagens/social/doctor-minuto/q-clinico-sintomas.webp" width="1200" height="1200" loading="lazy"
+                 alt="Post da Doctor Minuto com médico sorridente e a chamada: você sente mal estar ou sintomas persistentes?">
+          </div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Doctor Minuto</span>
+              <span class="cartao-frase">Posts e banners para uma marca de telemedicina.</span>
+            </h3>
+            <span class="mono">Social media</span>
+          </div>
+        </a>
+        <a href="projetos/equipe-alpha.html" data-categoria="social" class="cartao revelar">
+          <div class="cartao-capa">
+            <img src="imagens/social/equipe-alpha/q-numeros-2025.webp" width="1080" height="1080" loading="lazy"
+                 alt="Post da Equipe Alpha, da Polícia Militar de Minas Gerais, com policiais e viaturas e os números de 2025">
+          </div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Equipe Alpha</span>
+              <span class="cartao-frase">Os números de 2025 de quem protege as ruas de BH.</span>
+            </h3>
+            <span class="mono">Social media</span>
+          </div>
+        </a>
+
+        <a href="projetos/karen-e-simon.html" data-categoria="video" class="cartao cartao-video revelar">
+          <div class="cartao-capa">
+            <img src="imagens/video/karen-e-simon/capa.webp" width="1280" height="720" loading="lazy"
+                 alt="Cantor ao teclado durante a cerimônia de casamento de Karen e Simon, com banda ao fundo">
+          </div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Karen e Simon</span>
+              <span class="cartao-frase">Da captação à edição final.</span>
+            </h3>
+            <span class="mono">Edição de vídeo</span>
+          </div>
+        </a>
+
+        <a href="projetos/tonsei.html" data-categoria="video" class="cartao cartao-video cartao-vertical revelar">
+          <div class="cartao-capa">
+            <img src="imagens/video/tonsei/capa.webp" width="720" height="1280" loading="lazy"
+                 alt="Prato de sushi empanado com cobertura dourada, em frame do reel da Tonsay">
+          </div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Tonsay</span>
+              <span class="cartao-frase">Reels para um restaurante de sushi.</span>
+            </h3>
+            <span class="mono">Edição de vídeo</span>
+          </div>
+        </a>
+
+        <a href="projetos/psom.html" data-categoria="video" class="cartao cartao-video cartao-vertical cartao-rosto revelar">
+          <div class="cartao-capa">
+            <img src="imagens/video/psom/capa.webp" width="360" height="640" loading="lazy"
+                 alt="Homem de boné explicando sobre potência de som automotivo, em frame do reel da Psom Reformas">
+          </div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Psom Reformas</span>
+              <span class="cartao-frase">Reel para uma empresa de som automotivo.</span>
+            </h3>
+            <span class="mono">Edição de vídeo</span>
+          </div>
+        </a>
+
+        <a href="projetos/monk-burger.html" data-categoria="video" class="cartao cartao-video cartao-vertical revelar">
+          <div class="cartao-capa">
+            <img src="imagens/video/monk-burger/capa-2.webp" width="360" height="640" loading="lazy"
+                 alt="Pão de hambúrguer sobre uma tábua de madeira, em frame de reel da Monk Burger">
+          </div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Monk Burger</span>
+              <span class="cartao-frase">Reels para uma hamburgueria.</span>
+            </h3>
+            <span class="mono">Edição de vídeo</span>
+          </div>
+        </a>
+
+        <!-- Sem imagem de capa por enquanto: o fundo escuro com o botão de play vem do CSS (.capa-motion). -->
+        <a href="projetos/motion-design.html" data-categoria="motion" class="cartao cartao-video revelar">
+          <div class="cartao-capa capa-motion" aria-hidden="true"><span>Motion</span></div>
+          <div class="cartao-legenda">
+            <h3 class="cartao-nome">
+              <span class="cartao-titulo">Motion design</span>
+              <span class="cartao-frase">O vídeo completo e os bastidores dos efeitos.</span>
+            </h3>
+            <span class="mono">Motion design</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- A bolinha que segue o mouse por cima dos cartões (o script.js move ela). -->
+      <div class="cursor-projeto" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===================== FAIXA DE ESPECIALIDADES ===================== -->
+    <!--
+      O texto aparece duas vezes de propósito: enquanto uma cópia sai pela
+      esquerda, a outra entra pela direita, e a faixa parece infinita.
+      aria-hidden="true" na cópia faz o leitor de tela não ler duas vezes.
+    -->
+    <div class="faixa" role="img" aria-label="O que eu faço: identidade visual, UI/UX, direção de arte, editorial e motion">
+      <div class="faixa-trilho">
+        <span>Identidade visual ● UI/UX ● Direção de arte ● Editorial ● Motion ● </span>
+        <span aria-hidden="true">Identidade visual ● UI/UX ● Direção de arte ● Editorial ● Motion ● </span>
+      </div>
+    </div>
+    <!-- [EXEMPLO] Troque pelas suas especialidades. -->
+
+    <!-- ===================== SOBRE ===================== -->
+    <section id="sobre" class="secao sobre">
+      <canvas class="tinta" data-estilo="fumaca" aria-hidden="true"></canvas>
+
+      <div class="sobre-topo">
+        <div>
+          <p class="mono">Sobre</p>
+          <h2 class="titulo-secao">Oi, eu sou<br>o Davi.</h2>
+        </div>
+
+        <!--
+          As letras que embaralham e trocam (como no vídeo da Vandana).
+          data-trocar guarda a lista de papéis, separados por | (barra em pé).
+          O script.js embaralha as letras e troca de um papel para o outro.
+          [EXEMPLO] Troque pelos seus papéis.
+        -->
+        <div class="papeis" role="img" aria-label="Designer visual, diretor de arte, motion designer, videomaker, video editor, UI designer, creative partner, creative individual e experienced designer">
+          <span class="mono">Hoje eu sou</span>
+          <p class="papel-troca" aria-hidden="true" data-trocar="Designer visual|Diretor de arte|Motion designer|Videomaker|Video editor|UI designer|Creative partner|Creative individual|Experienced designer|</código>">Designer visual</p>
+        </div>
+      </div>
+
+      <div class="sobre-grade">
+        <!--
+          Sua foto. Recortei a original (3376 x 6000, 14 MB) no formato 4:5 do espaço
+          e salvei em WEBP com 1000 x 1250: ficou com uns 140 KB.
+        -->
+        <img class="foto revelar" src="imagens/davi.webp" width="1000" height="1250" loading="lazy"
+             alt="Foto em preto e branco de Davi tocando guitarra num palco, olhando para a câmera, com tubos de luz ao fundo">
+
+        <div class="sobre-texto revelar">
+          <p>Sou designer em Belo Horizonte e trabalho com identidade visual, motion design, vídeo e direção de arte.
+            Crio marcas do conceito à aplicação: logotipo, cores, tipografia, papelaria, redes sociais
+            e peças em movimento que fazem a marca ganhar vida.</p>
+          <p>Gosto de projetos em que estratégia e estética andam juntas. Antes de desenhar, procuro entender
+            o negócio e o público, para que cada escolha visual tenha um motivo.</p>
+          <p>Também levo o design para a web, unindo layout, movimento e código.</p>
+
+          <!--
+            FORMAÇÃO. Os dados vieram do seu certificado.
+            <dl> é uma "lista de definições": cada <dt> é um nome e cada <dd> é o valor.
+            É a mesma estrutura da ficha técnica das páginas de projeto.
+          -->
+          <div class="formacao">
+            <h3 class="mono">Formação</h3>
+            <dl>
+              <dt>Design Master</dt>
+              <dd class="mono">ZION Escola de Entretenimento · Belo Horizonte · 2026</dd>
+            </dl>
+            <ul class="formacao-modulos">
+              <li>Ilustração vetorial</li>
+              <li>Edição e composição de imagem</li>
+              <li>Diagramação de e-books</li>
+              <li>UI/UX</li>
+              <li>Design de apps</li>
+              <li>Criação de marca</li>
+              <li>Gestão de carreira</li>
+              <li>Vídeo</li>
+              <li>Composição de vídeos e efeitos</li>
+              <li>Scripts &amp; plugins</li>
+              <li>Demo reel</li>
+              <li>3D arquitetura</li>
+              <li>3D games</li>
+              <li>3D escultura</li>
+            </ul>
+          </div>
+          <div class="botoes">
+            <a href="pedir-servico.html" class="botao botao-cheio">Novo projeto</a>
+            <a href="https://www.behance.net/daviemanuelg" target="_blank" rel="noopener" class="botao">Behance ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="contato">
+      <!--
+        CONTATO COMPACTO: em vez de um título gigante, uma faixa pequena:
+        à esquerda a pergunta, à direita os canais (como no rodapé de muitos sites).
+        O pedido de serviço completo fica na página pedir-servico.html.
+      -->
+      <div class="contato-compacto">
+        <div class="contato-chamada">
+          <p class="mono">Contato</p>
+          <h2 class="contato-titulo">Vamos conversar<span class="acento">?</span></h2>
+          <a href="pedir-servico.html" class="botao botao-cheio">Novo projeto</a>
+        </div>
+
+        <div class="contato-lista">
+          <div class="contato-item">
+            <span class="mono">E-mail</span>
+            <a href="mailto:daviemanuel889877@gmail.com">daviemanuel889877@gmail.com</a>
+            <button type="button" class="mono copiar" data-copiar="daviemanuel889877@gmail.com">Copiar</button>
+            <!-- <button> é um botão de verdade. O script.js copia o e-mail quando alguém clica. -->
+          </div>
+          <!--
+            WhatsApp: o link wa.me abre uma conversa direto com o seu número.
+            O número vai no formato internacional, só com dígitos: 55 (Brasil) + 31 (DDD) + número.
+          -->
+          <div class="contato-item">
+            <span class="mono">WhatsApp</span>
+            <a href="https://wa.me/5531991519056" target="_blank" rel="noopener">(31) 99151-9056</a>
+            <span class="mono">↗</span>
+          </div>
+          <!-- Dois perfis de Instagram: um de design e um de motion. -->
+          <div class="contato-item">
+            <span class="mono">Instagram · design</span>
+            <a href="https://www.instagram.com/dav_idesigner/" target="_blank" rel="noopener">@dav_idesigner</a>
+            <span class="mono">↗</span>
+          </div>
+          <div class="contato-item">
+            <span class="mono">Instagram · motion</span>
+            <a href="https://www.instagram.com/dav_imotion/" target="_blank" rel="noopener">@dav_imotion</a>
+            <span class="mono">↗</span>
+          </div>
+          <!--
+            rel="noopener" é um cuidado de segurança para links que abrem em nova aba
+            (target="_blank"). Use sempre os dois juntos.
+          -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="rodape-linha">
+      <span class="mono">© 2026 · Feito à mão com HTML, CSS e JS</span>
+      <a href="#inicio" class="mono">Voltar ao topo ↑</a>
+    </div>
+    <p class="rodape-marca" aria-hidden="true">Davi Oliveira</p>
+    <!-- O nome gigante no fim é inspirado no rodapé da Our Dreams. -->
+  </footer>
+
+  <!--
+    O <script> vem por último, depois de todo o conteúdo.
+    Assim o site aparece primeiro, e só depois o JavaScript entra em ação.
+  -->
+  <script src="script.js"></script>
+</body>
+</html>
