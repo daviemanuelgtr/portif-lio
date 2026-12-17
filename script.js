@@ -85,24 +85,23 @@ function montarLinha() {
 
   // Os pontos por onde a linha passa, em ordem. Mude os números e veja o que acontece!
   // (h é a altura de uma linha do título; usar h deixa tudo proporcional ao tamanho da letra)
-  // NOVO TRAÇADO: a linha agora passa só pelos espaços livres (papel), sem cruzar as letras.
-  // "folga1" e "folga2" são os corredores vazios entre uma linha de texto e a seguinte.
-  const folga1 = ((D.base - h * 0.18) + (C.topo + h * 0.16)) / 2 + h * 0.04;     // entre DESIGN/QUE e CONTA
-  const folga2 = ((C.base - h * 0.18) + (H.topo + h * 0.16)) / 2;     // entre CONTA e HISTÓRIAS
   const pontos = [
-    [D.esq + D.larg * 0.06, Math.max(90, D.topo - h * 1.1)],   // começa lá em cima
-    [D.esq + D.larg * 0.35, D.topo - h * 0.12],                // desce até o corredor acima de DESIGN
-    [Q.esq + Q.larg * 0.3, D.topo - h * 0.14],
-    [Q.dir - Q.larg * 0.05, D.topo - h * 0.06],
-    [Q.dir + h * 0.32, D.cy],                                  // contorna o QUE pelo lado direito
-    [Q.dir - Q.larg * 0.1, folga1],                            // volta pelo corredor entre as linhas
-    [C.esq + C.larg * 0.1, folga1],
-    [C.esq - h * 0.3, (folga1 + C.cy) / 2],                    // contorna o CONTA pela esquerda
-    [C.esq - h * 0.3, C.cy],
-    [C.esq - h * 0.1, folga2],
-    [C.esq + C.larg * 0.3, folga2],                            // segue pelo corredor sob o CONTA
-    [H.dir - H.larg * 0.05, folga2],
-    [H.dir + h * 0.3, H.cy],                                   // desce pela direita de HISTÓRIAS
+    [D.esq + D.larg * 0.06, Math.max(90, D.topo - h * 1.3)],   // começa lá em cima
+    [D.esq + D.larg * 0.18, D.topo - h * 0.15],
+    [D.esq + D.larg * 0.42, D.cy],                             // atravessa DESIGN (por cima)
+    [D.dir, D.cy + h * 0.12],
+    [Q.esq + Q.larg * 0.55, Q.cy - h * 0.05],                  // entra no QUE (por trás)
+    [Q.dir + h * 0.18, Q.topo + h * 0.15],
+    [Q.dir - Q.larg * 0.15, Q.topo - h * 0.22],                // faz um laço em volta
+    [Q.esq + Q.larg * 0.6, Q.cy + h * 0.15],
+    [C.esq + C.larg * 0.1, C.cy - h * 0.05],                   // desce para o CONTA (por cima)
+    [C.esq + C.larg * 0.6, C.cy + h * 0.1],
+    [C.dir - C.larg * 0.05, C.cy - h * 0.15],
+    [C.dir - C.larg * 0.1, C.base + h * 0.02],                 // dá a volta no fim do CONTA
+    [H.esq + H.larg * 0.4, C.base + h * 0.08],                 // volta varrendo para a esquerda
+    [H.esq - h * 0.15, H.cy],
+    [H.esq + H.larg * 0.35, H.cy + h * 0.15],                  // atravessa HISTÓRIAS (por trás)
+    [H.dir - H.larg * 0.12, H.cy - h * 0.05],
     [P.cx, H.base - h * 0.2]                                   // termina no ponto final
   ].map(function (p) {
     // Math.min/Math.max "prendem" o ponto dentro da tela, para a linha não vazar pelos lados.
@@ -117,16 +116,27 @@ function montarLinha() {
   inicio.setAttribute('cx', pontos[0][0]);
   inicio.setAttribute('cy', pontos[0][1]);
 
-  // O recorte da linha da frente: um retângulo em cada palavra marcada com data-frente.
+  // O recorte da linha da frente, LETRA POR LETRA: a linha passa pela frente das letras
+  // de posição par (1ª, 3ª, 5ª...) e por trás das ímpares. É isso que dá o efeito de
+  // tecido, a linha "entrelaçada" entre as letras. Medimos cada letra com um Range.
   recorte.innerHTML = '';
-  document.querySelectorAll('.palavra-fio[data-frente]').forEach(function (palavra) {
-    const m = medir(palavra);
-    const ret = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    ret.setAttribute('x', m.esq);
-    ret.setAttribute('y', m.topo);
-    ret.setAttribute('width', m.larg);
-    ret.setAttribute('height', m.alt);
-    recorte.appendChild(ret);
+  const a = abertura.getBoundingClientRect();
+  document.querySelectorAll('.palavra-fio').forEach(function (palavra) {
+    const texto = palavra.firstChild;
+    if (!texto || texto.nodeType !== 3) return;
+    for (let i = 0; i < texto.length; i += 2) {          // i += 2 pula de duas em duas letras
+      if (texto.data[i].trim() === '') continue;
+      const faixa = document.createRange();
+      faixa.setStart(texto, i);
+      faixa.setEnd(texto, i + 1);
+      const m = faixa.getBoundingClientRect();
+      const ret = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      ret.setAttribute('x', m.left - a.left);
+      ret.setAttribute('y', m.top - a.top);
+      ret.setAttribute('width', m.width);
+      ret.setAttribute('height', m.height);
+      recorte.appendChild(ret);
+    }
   });
 }
 
