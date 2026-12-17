@@ -71,6 +71,15 @@ function curvaSuave(pts) {
   return d;
 }
 
+// O desenho do entrelaçado, palavra por palavra, letra por letra.
+// Quer mudar uma letra? Troque f (frente) por t (trás) aqui.
+const PADRAO_FIO = {
+  'design':    'ftftft',
+  'que':       'tft',
+  'conta':     'tftft',
+  'histórias': 'tfttttttt'
+};
+
 function montarLinha() {
   if (!abertura) return;
   const palavras = document.querySelectorAll('.palavra-fio');
@@ -124,7 +133,10 @@ function montarLinha() {
   document.querySelectorAll('.palavra-fio').forEach(function (palavra) {
     const texto = palavra.firstChild;
     if (!texto || texto.nodeType !== 3) return;
-    for (let i = 0; i < texto.length; i += 2) {          // i += 2 pula de duas em duas letras
+    // Para cada letra: "f" = a linha passa na FRENTE, "t" = passa por TRÁS (escondida pela letra).
+    const regra = PADRAO_FIO[palavra.textContent.trim().toLowerCase()] || '';
+    for (let i = 0; i < texto.length; i++) {
+      if (regra[i] !== 'f') continue;
       if (texto.data[i].trim() === '') continue;
       const faixa = document.createRange();
       faixa.setStart(texto, i);
