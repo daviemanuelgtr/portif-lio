@@ -144,8 +144,10 @@ body::before {
   gap: 16px;
   padding: 20px var(--margem);
   z-index: 10;
-  mix-blend-mode: difference;   /* o topo inverte a cor do que passa por baixo: fica legível em qualquer fundo */
-  color: #fff;
+  align-items: center;
+  background: var(--papel);     /* barra sólida: o que passa por baixo não aparece por trás do menu */
+  border-bottom: 1px solid var(--linha);
+  color: var(--tinta);
 }
 
 .logo {
@@ -1357,3 +1359,13 @@ a.reel-tela:focus-visible { outline: 2px solid var(--acento); outline-offset: 3p
 /* Motion design: legenda centralizada embaixo de cada vídeo */
 .videos-motion .reel-titulo { text-align: center; margin: 12px 0 0; }
 .videos-motion .video-caso-seguinte { margin-top: clamp(24px, 4vw, 48px); }
+
+/* Celular: textos do Sobre centralizados, com quebras de linha equilibradas */
+@media (max-width: 720px) {
+  .sobre-texto, .sobre-texto p { text-align: center; text-wrap: pretty; margin-left: auto; margin-right: auto; }
+  .formacao { text-align: center; margin-left: auto; margin-right: auto; }
+  .formacao h3, .formacao dt, .formacao dd { text-wrap: balance; }
+  .formacao-modulos { justify-content: center; }
+  .sobre .botoes { justify-content: center; }
+  .sobre-topo, .sobre .titulo-secao, .sobre .papeis, .sobre .etiqueta { text-align: center; }
+}
